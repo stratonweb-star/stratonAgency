@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | CareConnect</title>
+  <link rel="stylesheet" href="register.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-orb auth-orb-one" aria-hidden="true"></div>
+    <div class="auth-orb auth-orb-two" aria-hidden="true"></div>
+
+    <header class="auth-topbar container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">+</span>
+        <span>CareConnect</span>
+      </a>
+
+      <nav class="auth-links" aria-label="Auth navigation">
+        <a href="index.html">Home</a>
+        <a href="booking.html">Book appointment</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container auth-layout">
+      <section class="auth-intro">
+        <span class="eyebrow">Create account</span>
+        <h1>Join CareConnect and keep every appointment in one place.</h1>
+        <p>Create your account to save visit preferences, manage reminders, and book appointments faster every time you return.</p>
+
+        <div class="intro-grid">
+          <article class="intro-card">
+            <strong>Faster booking</strong>
+            <p>Save personal details once and move through future bookings more quickly.</p>
+          </article>
+          <article class="intro-card">
+            <strong>Unified schedule</strong>
+            <p>See all upcoming visits, reminders, and provider details in one dashboard.</p>
+          </article>
+          <article class="intro-card">
+            <strong>Secure patient access</strong>
+            <p>Use one account to manage your healthcare communication more confidently.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="panel-tabs">
+          <a class="panel-tab" href="login.html">Login</a>
+          <a class="panel-tab active" href="register.html">Register</a>
+        </div>
+
+        <div class="auth-card" id="register-panel">
+          <div class="card-heading">
+            <p>Get started</p>
+            <h2>Create your patient account</h2>
+          </div>
+
+          <form class="auth-form" id="registerForm">
+            <div class="dual-grid">
+              <label>
+                <span>Full name</span>
+                <input type="text" name="name" placeholder="Jane Doe" required />
+              </label>
+
+              <label>
+                <span>Phone number</span>
+                <input type="tel" name="phone" placeholder="123-456-7890" required />
+              </label>
+            </div>
+
+            <label>
+              <span>Email address</span>
+              <input type="email" name="email" placeholder="jane@example.com" required />
+            </label>
+
+            <div class="dual-grid">
+              <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Create a password" required />
+              </label>
+
+              <label>
+                <span>Confirm password</span>
+                <input type="password" name="confirmPassword" placeholder="Confirm your password" required />
+              </label>
+            </div>
+
+            <label>
+              <span>Preferred specialty</span>
+              <select name="specialty" required>
+                <option value="">Choose a specialty</option>
+                <option>General Practice</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+                <option>Cardiology</option>
+              </select>
+            </label>
+
+            <div class="form-row">
+              <label class="check">
+                <input type="checkbox" name="terms" required />
+                <span>I agree to the account terms and reminders.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="primary-btn">Create account</button>
+            <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="auth-card secondary-card">
+          <div class="card-heading">
+            <p>Already registered?</p>
+            <h2>Sign in and continue</h2>
+          </div>
+
+          <div class="register-points">
+            <div class="point">
+              <strong>Manage bookings</strong>
+              <span>Review upcoming visits, reschedule quickly, and check appointment details.</span>
+            </div>
+            <div class="point">
+              <strong>Stay updated</strong>
+              <span>Receive care reminders and confirmation updates from one secure place.</span>
+            </div>
+          </div>
+
+          <a class="secondary-btn" href="login.html">Go to login</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const registerMessage = document.getElementById("registerMessage");
+
+    registerForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(registerForm);
+      const name = data.get("name")?.toString().trim();
+      const email = data.get("email")?.toString().trim();
+      const password = data.get("password")?.toString();
+      const confirmPassword = data.get("confirmPassword")?.toString();
+
+      if (!name || !email || !password || !confirmPassword) {
+        showMessage("Please complete every required field.", true);
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("Passwords do not match. Please re-enter them.", true);
+        return;
+      }
+
+      showMessage("Account details captured. Connect this form to your backend to finish registration.", false);
+      registerForm.reset();
+    });
+
+    function showMessage(text, isError) {
+      if (!registerMessage) return;
+      registerMessage.textContent = text;
+      registerMessage.dataset.state = isError ? "error" : "success";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment | CareConnect</title>
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <header class="topbar container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">+</span>
+        <span>CareConnect</span>
+      </a>
+
+      <nav class="top-links" aria-label="Secondary">
+        <a href="index.html">Home</a>
+        <a href="#faq">Support</a>
+        <a href="login.html">Login</a>
+        <a class="ghost-link" href="#bookingForm">Schedule Now</a>
+      </nav>
+    </header>
+
+    <main class="container booking-layout">
+      <section class="booking-hero">
+        <div class="eyebrow">Care that fits your day</div>
+        <h1>Book an appointment in a calmer, smarter way.</h1>
+        <p>Choose your specialty, pick a date, and confirm a time slot in one clean flow. We also surface reminders, prep tips, and estimated response time up front.</p>
+
+        <div class="hero-pills">
+          <span>Same-day options</span>
+          <span>Instant confirmation</span>
+          <span>Secure patient details</span>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-copy">
+            <strong>Today's fastest availability</strong>
+            <p>General Practice and Pediatrics currently have the quickest appointment turnaround.</p>
+          </div>
+          <div class="spotlight-meta">
+            <span>Avg reply</span>
+            <strong>under 10 min</strong>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <article class="info-card">
+            <span class="info-icon">24/7</span>
+            <h2>Always accessible</h2>
+            <p>Book at any hour and return later to edit your visit details.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon">Fast</span>
+            <h2>Quick intake</h2>
+            <p>Short forms, clear steps, and fewer back-and-forth calls.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-icon">Safe</span>
+            <h2>Private by default</h2>
+            <p>Your booking information stays protected from start to finish.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="booking-panel">
+        <div class="panel-glow" aria-hidden="true"></div>
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Appointment form</p>
+            <h2>Reserve your visit</h2>
+          </div>
+          <div class="progress-chip">Step 1 of 1</div>
+        </div>
+
+        <form id="bookingForm" class="booking-form" aria-label="Appointment booking form">
+          <label class="field-card">
+            <span class="field-label">Full name</span>
+            <input name="name" type="text" placeholder="Jane Doe" required />
+          </label>
+
+          <label class="field-card">
+            <span class="field-label">Email address</span>
+            <input name="email" type="email" placeholder="jane@example.com" required />
+          </label>
+
+          <label class="field-card">
+            <span class="field-label">Specialty</span>
+            <select name="specialty" required>
+              <option value="">Choose a specialty</option>
+              <option>General Practice</option>
+              <option>Dermatology</option>
+              <option>Pediatrics</option>
+              <option>Cardiology</option>
+            </select>
+          </label>
+
+          <label class="field-card">
+            <span class="field-label">Preferred date</span>
+            <input name="date" type="date" required />
+          </label>
+
+          <label class="field-card">
+            <span class="field-label">Preferred time slot</span>
+            <select name="timeSlot" required>
+              <option value="">Choose a time slot</option>
+              <option>9:00 AM - 11:00 AM</option>
+              <option>11:00 AM - 1:00 PM</option>
+              <option>1:00 PM - 3:00 PM</option>
+              <option>3:00 PM - 5:00 PM</option>
+              <option>5:00 PM - 7:00 PM</option>
+              <option>7:00 PM - 8:00 PM</option>
+            </select>
+          </label>
+
+          <aside class="booking-summary">
+            <div class="summary-header">
+              <span class="summary-badge">Live summary</span>
+              <h3>Your visit snapshot</h3>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>Specialty</span>
+                <strong id="summarySpecialty">Not selected</strong>
+              </div>
+              <div class="summary-row">
+                <span>Date</span>
+                <strong id="summaryDate">Choose a day</strong>
+              </div>
+              <div class="summary-row">
+                <span>Time</span>
+                <strong id="summaryTime">Choose a slot</strong>
+              </div>
+            </div>
+
+            <div class="summary-note">
+              You'll receive a confirmation email and a reminder before the appointment starts.
+            </div>
+          </aside>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Confirm booking</button>
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <section class="faq-strip container" id="faq">
+      <article class="faq-card">
+        <h3>Need to reschedule?</h3>
+        <p>Appointments can be updated later from your confirmation email with just a couple of clicks.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Preparing for the visit</h3>
+        <p>Bring your insurance information, a brief symptom summary, and any current prescriptions.</p>
+      </article>
+      <article class="faq-card">
+        <h3>Questions before booking?</h3>
+        <p>Contact support and our team will help you choose the right specialty and availability.</p>
+      </article>
+    </section>
+
+    <footer class="footer container">
+      <p>Need help? Email <a href="mailto:support@careconnect.example">support@careconnect.example</a> or call <strong>(555) 123-4567</strong>.</p>
+      <p>&copy; <span id="year"></span> CareConnect. Designed for a smoother booking experience.</p>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("bookingForm");
+    const message = document.getElementById("formMessage");
+    const yearEl = document.getElementById("year");
+    const summarySpecialty = document.getElementById("summarySpecialty");
+    const summaryDate = document.getElementById("summaryDate");
+    const summaryTime = document.getElementById("summaryTime");
+
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    function updateSummary() {
+      if (!form) return;
+      const data = new FormData(form);
+      const specialty = data.get("specialty")?.toString() || "";
+      const date = data.get("date")?.toString() || "";
+      const time = data.get("timeSlot")?.toString() || "";
+
+      summarySpecialty.textContent = specialty || "Not selected";
+      summaryDate.textContent = date || "Choose a day";
+      summaryTime.textContent = time || "Choose a slot";
+    }
+
+    form?.addEventListener("input", updateSummary);
+    form?.addEventListener("change", updateSummary);
+    updateSummary();
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = data.get("name")?.toString().trim();
+      const specialty = data.get("specialty")?.toString().trim();
+      const date = data.get("date")?.toString().trim();
+      const time = data.get("timeSlot")?.toString().trim();
+
+      if (!name || !specialty || !date || !time) {
+        showMessage("Please complete every booking field before confirming.", true);
+        return;
+      }
+
+      showMessage("Appointment reserved for " + name + " on " + date + " during " + time + ".", false);
+      form.reset();
+      updateSummary();
+    });
+
+    function showMessage(text, isError) {
+      if (!message) return;
+      message.textContent = text;
+      message.dataset.state = isError ? "error" : "success";
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Appointment Scheduler</title>
+  <link rel="stylesheet" href="landing.css">  
+
+</head>
+<body>
+  <header class="container">
+    <div class="nav">
+      <a class="brand" href="#">
+        <span id="logo">+</span>
+        <span class="brand-name">CareConnect</span>
+      </a>
+
+      <nav class="nav-items" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="booking.html">Book an Appointment</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions" aria-label="Account actions">
+        <a class="nav-btn nav-btn-secondary" href="login.html">Login</a>
+        <a class="nav-btn nav-btn-primary" href="register.html">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Easy doctor appointments, from home to clinic.</h1>
+        <p>Schedule visits, manage reminders, and follow up with your care team without the call queue. CareConnect makes booking a doctor appointment as simple as clicking a button.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="booking.html">
+            <span>Book now</span>
+            <span>&rarr;</span>
+          </a>
+          <button class="btn btn-secondary" id="learnMoreBtn" type="button">How it works</button>
+        </div>
+
+        <div class="hero-highlights" aria-label="Highlights">
+          <span>Book in under 60 seconds</span>
+          <span>Blue-light calm interface</span>
+          <span>Care reminders built in</span>
+        </div>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="illustration-inner">
+          <div class="illustration-grid">
+            <div class="card" style="--order: 1;">
+              <strong>Find a provider</strong>
+              <span>Search by specialty, location, or insurance.</span>
+            </div>
+            <div class="card" style="--order: 2;">
+              <strong>Pick a time</strong>
+              <span>See available slots and lock in your visit.</span>
+            </div>
+            <div class="card" style="--order: 3;">
+              <strong>Get reminders</strong>
+              <span>Text and email reminders keep you on track.</span>
+            </div>
+            <div class="card" style="--order: 4;">
+              <strong>Check in digitally</strong>
+              <span>Skip the lobby and arrive prepared for your appointment.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-title">
+        <h2>Designed for patients and clinics</h2>
+        <p>Everything you need to book, manage, and track your health appointments in one place.</p>
+      </div>
+
+      <div class="grid">
+        <div class="feature" data-reveal>
+          <div class="feature-icon">Cal</div>
+          <h3>Real-time availability</h3>
+          <p>See open slots from multiple providers and reserve your appointment instantly.</p>
+        </div>
+
+        <div class="feature" data-reveal>
+          <div class="feature-icon">Msg</div>
+          <h3>Smart reminders</h3>
+          <p>Receive reminders by SMS and email so you never miss a follow-up.</p>
+        </div>
+
+        <div class="feature" data-reveal>
+          <div class="feature-icon">Sec</div>
+          <h3>Secure and private</h3>
+          <p>Protected health information stays safe with industry-standard security measures.</p>
+        </div>
+
+        <div class="feature" data-reveal>
+          <div class="feature-icon">Fast</div>
+          <h3>Fast check-in</h3>
+          <p>Complete paperwork ahead of time and shorten your wait at the clinic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-title">
+        <h2>How it works</h2>
+        <p>A simple flow to book your next appointment in under a minute.</p>
+      </div>
+
+      <div class="grid">
+        <div class="feature" data-reveal>
+          <div class="feature-icon">1</div>
+          <h3>Search and select</h3>
+          <p>Pick the specialty, provider, and time that fits your schedule.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-icon">2</div>
+          <h3>Add details</h3>
+          <p>Tell us about your preferences, insurance, and existing conditions.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-icon">3</div>
+          <h3>Confirm and relax</h3>
+          <p>Get a confirmation instantly and focus on what matters: your health.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p>Need help? Email <a href="mailto:support@careconnect.example">support@careconnect.example</a> or call <strong>(555) 123-4567</strong>.</p>
+      <p>&copy; <span id="year"></span> CareConnect. Built for better appointment experiences.</p>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const revealable = Array.from(document.querySelectorAll("[data-reveal]"));
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    }, {
+      threshold: 0.15,
+    });
+
+    revealable.forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    const learnMore = document.getElementById("learnMoreBtn");
+    const howSection = document.getElementById("how");
+
+    function scrollToSection(section) {
+      if (!section) return;
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    learnMore?.addEventListener("click", () => scrollToSection(howSection));
+  </script>
+</body>
+</html>
